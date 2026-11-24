@@ -22,7 +22,7 @@ jobs:
 
       # Can be removed once https://github.com/actions/runner-images/pull/13076 is released
       - name: Setup Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@ecabd13d1c56bd1345c230e542e9144811ad706f # v2.0.0
+        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
 
       - name: Cargo clippy
         run: cargo clippy --all-targets --all-features -- -D warnings
@@ -36,7 +36,6 @@ jobs:
       - name: Cargo audit
         run: |
           cargo install --force cargo-audit
-          cargo generate-lockfile
           cargo audit
 
       - name: Install nightly toolchain and rust-src (for asan)

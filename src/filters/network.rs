@@ -426,7 +426,7 @@ pub struct NetworkFilter<'a> {
     /// `true` when all positive `$to=` destinations are too common (single-label, e.g. `com`) to
     /// be used as an index key. Such filters are only kept if they can be indexed by something
     /// else (see `NetworkFilterListBuilder::add_filter`).
-    #[serde(skip)]
+    #[serde(default)]
     pub(crate) to_only_broad: bool,
     /// Used for `$redirect`, `$redirect-rule`, `$csp`, and `$removeparam` - only one of which is
     /// supported per-rule.
@@ -582,7 +582,7 @@ fn hash_pipe_delimited_to_domains(
 }
 
 fn is_broad_to_domain(domain: &str) -> bool {
-    !domain.contains('.')
+    crate::url_parser::is_public_suffix(domain)
 }
 
 fn finish_hashed_domains(
